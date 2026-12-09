@@ -11,4 +11,9 @@ X_recon = pca_svd.inverse_transform(Z)
 
 print("Z shape:", Z.shape)
 print("Recon shape:", X_recon.shape)
-print("EVD vs SVD match:", np.allclose(pca_evd.explained_variance_ratio_, pca_svd.explained_variance_ratio_))
+assert np.allclose(
+    pca_evd.explained_variance_ratio_,
+    pca_svd.explained_variance_ratio_
+), "EVD and SVD results do not match!"
+
+print("EVD and SVD eigenvalues match successfully!")
